@@ -103,3 +103,37 @@
 > * `03` 车道3 <sup>\[Ref [京广南路隧道设备分组及代码](./device-groups/JN.md#左向)\]</sup>
 > * `ZSD30` 车道指示器名称为 `ZSD30`
 > * `RS` 灯状态信号
+
+---
+
+## 工具 (Utilities)
+
+`utils/` 目录提供了共享常量、解析器和验证器，将重复的命名规则整合为单一数据源。
+
+### 使用方法
+
+```bash
+# 解析点名
+python -m utils parse JNJTL2103_ZSD30_RS
+
+# 验证点名
+python -m utils validate JNJTL2103_ZSD30_RS
+
+# 构建点名
+python -m utils build --tunnel JN --category JT --direction L --device 21 --group 03 --name-field ZSD30 --point RS
+```
+
+### 模块结构
+
+| 模块 | 说明 |
+|------|------|
+| `utils/constants.py` | 所有命名代码的单一数据源（隧道、类别、设备、信息点定义） |
+| `utils/point_name.py` | 点名解析器、验证器、构建器 |
+| `utils/generate_docs.py` | 从共享常量生成/校验 markdown 文档 |
+
+### 运行测试
+
+```bash
+pip install pytest
+python -m pytest tests/ -v
+```
