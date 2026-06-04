@@ -1,0 +1,12 @@
+[project]
+name = "plc-point-name"
+version = "0.1.0"
+description = "PLC point-name encoding, parsing, and validation library"
+requires-python = ">=3.9"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
